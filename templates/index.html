@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario DISH INGENIERÍA</title>
+
+    <style>
+        /* Estilos Base */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background-color: #f4f7f6; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 1300px; margin: auto; }
+        h2 { color: #2c3e50; border-bottom: 3px solid #007bff; padding-bottom: 10px; margin-bottom: 25px; }
+
+        /* ================================================== */
+        /* ETAPA 2: ESTILOS DE BOTONES Y NAVEGACIÓN           */
+        /* ================================================== */
+        .nav-buttons { margin-bottom: 20px; display: flex; gap: 10px; }
+        .btn-historial { background-color: #17a2b8; color: white; text-decoration: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; }
+
+        /* ================================================== */
+        /* ETAPA 3: ESTILOS DE FORMULARIO                     */
+        /* ================================================== */
+        .form-registro { margin-bottom: 35px; padding: 20px; border: 1px solid #e1e8ed; border-radius: 8px; background-color: #fcfdfe; }
+        .form-registro h3 { color: #007bff; margin-top: 0; font-size: 1.2rem; }
+        .form-registro input { padding: 10px; margin: 5px; border: 1px solid #ced4da; border-radius: 5px; width: 18%; min-width: 150px; }
+        .btn-guardar { background-color: #28a745; color: white; padding: 10px 25px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+
+        /* ================================================== */
+        /* ETAPA 4: ESTILOS DE TABLA Y DATOS                  */
+        /* ================================================== */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; overflow: hidden; border-radius: 8px; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #e9ecef; }
+        th { background-color: #007bff; color: white; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        tr:hover { background-color: #eef6ff; }
+
+        /* ================================================== */
+        /* ETAPA 5: ESTILOS DE DOCUMENTOS PDF Y ACCIONES      */
+        /* ================================================== */
+        .pdf-link { color: #e74c3c; text-decoration: none; font-weight: bold; font-size: 0.85rem; display: inline-block; margin-right: 8px; }
+        .subir-link { color: #6c757d; font-size: 0.7rem; text-decoration: none; display: block; margin-top: 5px; }
+        .btn-movimiento { background-color: #17a2b8; color: white; text-decoration: none; padding: 6px 12px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
+        .btn-eliminar { color: #dc3545; text-decoration: none; font-weight: bold; border: 1.5px solid #dc3545; padding: 6px 12px; border-radius: 4px; font-size: 0.75rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Sistema de Almacén - DISH INGENIERÍA SAS</h2>
+
+        <div class="nav-buttons">
+            <a href="/historial" class="btn-historial">📊 VER HISTORIAL LOGÍSTICO</a>
+        </div>
+
+        <div class="form-registro">
+            <h3>+ Registrar Nuevo Material</h3>
+            <form action="/agregar" method="POST">
+                <input type="text" name="descripcion" placeholder="Descripción" required>
+                <input type="text" name="referencia" placeholder="Referencia">
+                <input type="text" name="codigo_interno" placeholder="Código Interno">
+                <input type="text" name="ubicacion" placeholder="Ubicación">
+                <button type="submit" class="btn-guardar">GUARDAR</button>
+            </form>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 40px;">ID</th>
+                    <th>Descripción</th>
+                    <th>Referencia / Cód. Interno</th>
+                    <th>Ubicación</th>
+                    <th>Logística</th>
+                    <th>Documentos (PDF)</th>
+                    <th style="text-align: center;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for h in herramientas %}
+                <tr>
+                    <td style="font-weight: bold; color: #007bff;">{{ h[0] }}</td>
+                    <td>{{ h[1] }}</td>
+                    <td><small>{{ h[2] }}</small><br><strong>{{ h[3] }}</strong></td>
+                    <td>{{ h[4] }}</td>
+                    <td>
+                        <a href="/movimiento/{{ h[0] }}" class="btn-movimiento">REGISTRAR MOV.</a>
+                    </td>
+
+                    <td>
+                        {% if h[5] %} 
+                            <a href="/documentos/{{ h[5] }}" target="_blank" class="pdf-link">📄 FT</a>
+                        {% endif %}
+                        
+                        {% if h[6] %} 
+                            <a href="/documentos/{{ h[6] }}" target="_blank" class="pdf-link">🛠️ Cert.</a>
+                        {% endif %}
+
+                        {% if h[7] %} 
+                            <a href="/documentos/{{ h[7] }}" target="_blank" class="pdf-link">📚 MN</a>
+                        {% endif %}
+
+                        <a href="/subir/{{ h[0] }}" class="subir-link">[+ Gestionar PDFs]</a>
+                    </td>
+
+                    <td style="text-align: center;">
+                        <a href="/eliminar/{{ h[0] }}" 
+                           onclick="return confirm('¿Desea eliminar este registro?')" 
+                           class="btn-eliminar">ELIMINAR</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

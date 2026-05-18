@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Historial de Movimientos - DISH</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 20px; background-color: #f4f7f6; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 1100px; margin: auto; }
+        h2 { color: #2c3e50; border-bottom: 3px solid #17a2b8; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background-color: #17a2b8; color: white; text-transform: uppercase; font-size: 0.8rem; }
+        tr:hover { background-color: #f1f9fa; }
+        .badge { padding: 5px 10px; border-radius: 4px; font-weight: bold; font-size: 0.75rem; }
+        .entrada { background-color: #d4edda; color: #155724; }
+        .salida { background-color: #f8d7da; color: #721c24; }
+        .btn-volver { display: inline-block; margin-top: 20px; text-decoration: none; color: #007bff; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Historial Logístico - Entradas y Salidas</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha y Hora</th>
+                    <th>Equipo / Material</th>
+                    <th>Movimiento</th>
+                    <th>Responsable</th>
+                    <th>Observaciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in registros %}
+                <tr>
+                    <td style="font-size: 0.9rem; color: #666;">{{ r[4] }}</td>
+                    <td style="font-weight: bold;">{{ r[1] }}</td>
+                    <td>
+                        <span class="badge {{ 'entrada' if r[2] == 'ENTRADA' else 'salida' }}">
+                            {{ r[2] }}
+                        </span>
+                    </td>
+                    <td>{{ r[3] }}</td>
+                    <td style="font-style: italic; color: #888;">{{ r[5] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="/" class="btn-volver">← Volver al Inventario Principal</a>
+    </div>
+</body>
+</html>
